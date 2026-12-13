@@ -428,6 +428,7 @@ section.section-show {
 
 section .container {
     background: var(--dark-bg-panel);
+    border: 1px solid rgba(159, 184, 255, 0.08);
     padding: 30px;
 }
 
@@ -453,13 +454,17 @@ section .container {
     font-family: "Poppins", sans-serif;
 }
 
+/* Identity motif: an orbit line with a small moon at its end, repeated on every page */
 .section-title h2::after {
     content: "";
     width: 120px;
-    height: 1px;
+    height: 7px;
     display: inline-block;
-    background: var(--dark-warna-cta);
-    margin: 4px 10px;
+    vertical-align: middle;
+    background:
+        radial-gradient(circle at calc(100% - 3.5px) 50%, var(--dark-warna-pertama) 2.5px, transparent 3.5px),
+        linear-gradient(90deg, rgba(159, 184, 255, 0.15), var(--dark-warna-cta)) left center / calc(100% - 7px) 1px no-repeat;
+    margin: -3px 10px 0;
 }
 
 .section-title p {
@@ -511,6 +516,7 @@ section .container {
     width: 100%;
     text-align: center;
     background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(159, 184, 255, 0.12);
 }
 
 .counts .count-box .icon {
@@ -577,11 +583,13 @@ section .container {
     background: rgba(255, 255, 255, 0.2);
 }
 
+/* comet: faint tail, bright head */
 .skills .progress-bar {
     width: 1px;
     height: 10px;
     transition: 0.9s;
-    background-color: var(--dark-warna-cta);
+    background: linear-gradient(90deg, rgba(159, 184, 255, 0.25), var(--dark-warna-cta) 85%, var(--dark-warna-pertama));
+    box-shadow: 4px 0 10px -3px var(--dark-warna-cta-hover);
 }
 
 /*--------------------------------------------------------------
@@ -593,6 +601,7 @@ section .container {
     padding: 20px;
     background: rgba(255, 255, 255, 0.08);
     transition: ease-in-out 0.3s;
+    border: 1px solid rgba(159, 184, 255, 0.12);
 }
 
 .interests .icon-box .icon {
@@ -617,6 +626,7 @@ section .container {
 
 .interests .icon-box:hover {
     background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(159, 184, 255, 0.4);
 }
 
 /*--------------------------------------------------------------
@@ -736,7 +746,7 @@ section .container {
 .resume .resume-item {
     padding: 0 0 20px 20px;
     margin-top: -2px;
-    border-left: 2px solid rgba(255, 255, 255, 0.2);
+    border-left: 1px solid rgba(159, 184, 255, 0.3);
     position: relative;
 }
 
@@ -774,13 +784,14 @@ section .container {
 .resume .resume-item::before {
     content: "";
     position: absolute;
-    width: 16px;
-    height: 16px;
-    border-radius: 50px;
-    left: -9px;
-    top: 0;
-    background: var(--dark-warna-cta);
-    border: 2px solid var(--dark-warna-cta);
+    /* timeline as a constellation: each entry is a star on the line */
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    left: -5px;
+    top: 4px;
+    background: var(--dark-warna-pertama);
+    box-shadow: 0 0 0 3px rgba(159, 184, 255, 0.18), 0 0 12px 2px rgba(159, 184, 255, 0.7);
 }
 
 /*--------------------------------------------------------------
@@ -788,9 +799,10 @@ section .container {
 --------------------------------------------------------------*/
 .services .icon-box {
     text-align: center;
-    background: rgba(204, 204, 204, 0.1);
+    background: rgba(159, 184, 255, 0.05);
     padding: 80px 20px;
     transition: all ease-in-out 0.3s;
+    border: 1px solid rgba(159, 184, 255, 0.12);
 }
 
 .services .icon-box .icon-wrap {
@@ -843,6 +855,7 @@ section .container {
 
 .services .icon-box:hover {
     background: rgba(159, 184, 255, 0.12);
+    border-color: rgba(159, 184, 255, 0.4);
 }
 
 /*--------------------------------------------------------------
@@ -900,7 +913,7 @@ section .container {
     position: relative;
     overflow: hidden;
     z-index: 1;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(5, 6, 13, 0.6);
 }
 
 .portfolio .portfolio-wrap img {
@@ -909,7 +922,7 @@ section .container {
 
 .portfolio .portfolio-wrap::before {
     content: "";
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(5, 6, 13, 0.7);
     position: absolute;
     left: 30px;
     right: 30px;
@@ -995,7 +1008,8 @@ section .container {
     color: var(--dark-warna-cta);
 }
 
-.portfolio .portfolio-wrap:hover::before {
+.portfolio .portfolio-wrap:hover::before,
+.portfolio .portfolio-wrap:focus-within::before {
     top: 0;
     left: 0;
     right: 0;
@@ -1025,6 +1039,7 @@ section .container {
     color: #444444;
     background: rgba(255, 255, 255, 0.08);
     width: 100%;
+    border: 1px solid rgba(159, 184, 255, 0.12);
 }
 
 .contact .info-box .icon {
