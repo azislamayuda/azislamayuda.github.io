@@ -316,4 +316,10 @@ img {
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
     }
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
 }

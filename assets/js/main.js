@@ -27,17 +27,11 @@
     }
   };
 
-  const scrollBehavior = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scrollBehavior = () => reducedMotion() ? 'auto' : 'smooth';
 
-  /**
-   * Scrolls to window top with smooth behavior
-   */
-  const scrollto = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: scrollBehavior()
-    });
-  };
+  // One cross-fade for every page/menu change; browsers without View Transitions switch instantly.
+  const swap = (change) => document.startViewTransition && !reducedMotion() ? document.startViewTransition(change) : change();
 
   /**
    * Mobile nav toggle
@@ -52,7 +46,7 @@
   };
 
   on('click', '.mobile-nav-toggle', () => {
-    setMenuOpen(!select('#navbar')?.classList.contains('navbar-mobile'));
+    swap(() => setMenuOpen(!select('#navbar')?.classList.contains('navbar-mobile')));
   });
 
   /**
@@ -68,38 +62,13 @@
       const sections = select('section', true);
       const navlinks = select('#navbar .nav-link', true);
 
-      navlinks?.forEach((item) => {
-        item.classList.remove('active');
+      swap(() => {
+        navlinks?.forEach((item) => item.classList.toggle('active', item === this));
+        if (navbar?.classList.contains('navbar-mobile')) setMenuOpen(false);
+        header?.classList.toggle('header-top', this.hash !== '#header');
+        sections?.forEach((item) => item.classList.toggle('section-show', item === section));
+        window.scrollTo(0, 0);
       });
-
-      this.classList.add('active');
-
-      if (navbar?.classList.contains('navbar-mobile')) setMenuOpen(false);
-
-      if (this.hash === '#header') {
-        header?.classList.remove('header-top');
-        sections?.forEach((item) => {
-          item.classList.remove('section-show');
-        });
-        return;
-      }
-
-      if (header && !header.classList.contains('header-top')) {
-        header.classList.add('header-top');
-        setTimeout(() => {
-          sections?.forEach((item) => {
-            item.classList.remove('section-show');
-          });
-          section.classList.add('section-show');
-        }, 350);
-      } else {
-        sections?.forEach((item) => {
-          item.classList.remove('section-show');
-        });
-        section?.classList.add('section-show');
-      }
-
-      scrollto();
     }
   }, true);
 
@@ -124,11 +93,7 @@
           }
         });
 
-        setTimeout(() => {
-          initial_nav.classList.add('section-show');
-        }, 350);
-
-        scrollto();
+        initial_nav.classList.add('section-show');
       }
     }
   });
