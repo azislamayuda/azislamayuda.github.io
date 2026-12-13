@@ -10,7 +10,7 @@ const slot = document.querySelector('.hero-galaxy');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const MAX_TILT = 0.35;
-const SPIN = 0.02;
+const SPIN = 0.035;
 const INCLINE = -0.8; // disc seen at an angle, not face-on
 
 // Probe on a throwaway canvas: three logs a console error before throwing when WebGL2 is missing.
@@ -116,7 +116,7 @@ function build() {
   });
 
   const galaxyMaterial = new ShaderMaterial({
-    uniforms: { uDpr: { value: dpr }, uScale: { value: 1 }, uOpacity: { value: small ? 0.5 : 1 } },
+    uniforms: { uDpr: { value: dpr }, uScale: { value: 1 }, uOpacity: { value: small ? 0.85 : 1 } },
     vertexShader: /* glsl */ `
       attribute float size;
       attribute vec3 tint;
@@ -134,7 +134,7 @@ function build() {
     fragmentShader: softDot,
     transparent: true, depthTest: false, depthWrite: false, blending: AdditiveBlending,
   });
-  const galaxyGeometry = geometry(generateGalaxy(small ? 5000 : 15000));
+  const galaxyGeometry = geometry(generateGalaxy(small ? 20000 : 70000));
 
   // Planet drawn on a screen-space quad: sphere normal from the quad position, lit from the upper left.
   const planetGeometry = new PlaneGeometry(2, 2);
@@ -231,7 +231,8 @@ function build() {
           0,
         );
         place.scale.setScalar((box.width / 2) * unit);
-        galaxyMaterial.uniforms.uScale.value = box.width / 480;
+        // the galaxy fills the screen: more particles carry the size, dots stay star-sized
+        galaxyMaterial.uniforms.uScale.value = Math.min(box.width / 480, 1.3);
         tilt.rotation.set(INCLINE + state.tiltX, state.tiltY, 0.4);
         disc.rotation.z = state.spin;
       }

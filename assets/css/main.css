@@ -61,6 +61,11 @@ h6 {
     align-items: center;
     z-index: 997;
     overflow-y: auto;
+    padding-bottom: 76px;
+}
+
+#header.header-top {
+    padding-bottom: 0;
 }
 
 #header * {
@@ -100,12 +105,13 @@ h6 {
     margin: 0;
 }
 
-#header .social-links {
-    margin-top: 40px;
+.credits .social-links {
     display: flex;
+    justify-content: center;
+    gap: 8px;
 }
 
-#header .social-links a {
+.credits .social-links a {
     font-size: 16px;
     display: flex;
     justify-content: center;
@@ -113,13 +119,12 @@ h6 {
     background: rgba(255, 255, 255, 0.1);
     color: var(--dark-warna-pertama);
     line-height: 1;
-    margin-right: 8px;
     border-radius: 50%;
     width: 44px;
     height: 44px;
 }
 
-#header .social-links a:hover {
+.credits .social-links a:hover {
     color: var(--dark-bg);
     background: var(--dark-warna-cta);
 }
@@ -132,10 +137,6 @@ h6 {
     #header h2 {
         font-size: 20px;
         line-height: 30px;
-    }
-
-    #header .social-links {
-        margin-top: 15px;
     }
 
     #header .container {
@@ -155,7 +156,6 @@ h6 {
     background: rgba(5, 6, 13, 0.85);
 }
 
-#header.header-top .social-links,
 #header.header-top .hero-galaxy,
 #header.header-top h2 {
     display: none;
@@ -218,7 +218,7 @@ h6 {
     inset: -90px -60px;
     z-index: -1;
     pointer-events: none;
-    background: radial-gradient(closest-side at 28% 50%, rgba(5, 6, 13, 0.85) 70%, transparent);
+    background: radial-gradient(ellipse 42% 72% at 28% 50%, rgba(5, 6, 13, 0.85) 75%, transparent);
 }
 
 #header.header-top .container::before {
@@ -231,30 +231,23 @@ h6 {
     }
 }
 
-/* Marks where the WebGL galaxy is drawn; the canvas itself sits behind the page */
+/* Marks where the WebGL galaxy is drawn: larger than the screen, core up and to the right,
+   so the arms sweep behind the whole home page */
 .hero-galaxy {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    width: 480px;
+    position: fixed;
+    left: 70%;
+    top: 42%;
+    width: 140vmax;
     aspect-ratio: 1;
-    transform: translateY(-50%);
-}
-
-@media (max-width: 1199px) {
-    .hero-galaxy {
-        width: 380px;
-    }
+    transform: translate(-50%, -50%);
+    pointer-events: none;
 }
 
 @media (max-width: 991px) {
     .hero-galaxy {
-        top: auto;
-        right: auto;
-        bottom: calc(100% + 8px);
         left: 50%;
-        width: min(80vw, 340px);
-        transform: translateX(-50%);
+        top: 24%;
+        width: 170vmax;
     }
 }
 
@@ -324,6 +317,200 @@ h6 {
 .navbar a:hover,
 .navbar li:hover > a {
     color: var(--dark-warna-pertama);
+}
+
+/* Home: the menu is a solar system seen at a tilt. The pages are planets in their real
+   order outward, orbiting the sun; every orbit stops while the pointer or focus is on the menu. */
+.navbar .planet {
+    display: none;
+}
+
+#header:not(.header-top) .navbar {
+    --u: 1px;
+    --s: 0.32;
+    position: relative;
+    width: calc(660 * var(--u));
+    height: calc(600 * var(--s) * var(--u) + 90px);
+}
+
+/* the tilt: everything in the system is squashed vertically, then each planet is unsquashed */
+#header:not(.header-top) .navbar ul {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: calc(50% - 10px);
+    width: 0;
+    height: 0;
+    transform: scaleY(var(--s));
+}
+
+#header:not(.header-top) .navbar ul::before {
+    content: "";
+    position: absolute;
+    left: calc(-36 * var(--u));
+    top: calc(-36 * var(--u));
+    width: calc(72 * var(--u));
+    height: calc(72 * var(--u));
+    border-radius: 50%;
+    background: radial-gradient(closest-side, #fff4dc, #ffd9a8 30%, #f0a35c 44%, rgba(232, 149, 77, 0.25) 52%, rgba(232, 149, 77, 0));
+    transform: scaleY(calc(1 / var(--s)));
+}
+
+#header:not(.header-top) .navbar li {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+    rotate: var(--a);
+    animation: orbit var(--t) linear infinite;
+}
+
+/* start angles chosen so no two labels overlap when motion is reduced */
+#header:not(.header-top) .navbar li:nth-child(1) { --r: 95; --a: 145deg; --t: 30s; }
+#header:not(.header-top) .navbar li:nth-child(2) { --r: 140; --a: 45deg; --t: 46s; }
+#header:not(.header-top) .navbar li:nth-child(3) { --r: 195; --a: 185deg; --t: 80s; }
+#header:not(.header-top) .navbar li:nth-child(4) { --r: 250; --a: 345deg; --t: 120s; }
+#header:not(.header-top) .navbar li:nth-child(5) { --r: 300; --a: 290deg; --t: 170s; }
+
+#header:not(.header-top) .navbar li::before {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--r) * var(--u));
+    top: calc(-1 * var(--r) * var(--u));
+    width: calc(2 * var(--r) * var(--u));
+    height: calc(2 * var(--r) * var(--u));
+    border: 2px solid rgba(159, 184, 255, 0.28);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* the link rides the orbit but stays upright and unsquashed */
+#header:not(.header-top) .navbar a {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    translate: calc(var(--r) * var(--u)) 0;
+    rotate: calc(-1 * var(--a));
+    scale: 1 calc(1 / var(--s));
+    transform: translate(-50%, -22px);
+    animation: orbit-counter var(--t) linear infinite;
+    flex-direction: column;
+    justify-content: flex-start;
+    min-width: 44px;
+    font-size: 14px;
+}
+
+@keyframes orbit {
+    to { rotate: calc(var(--a) - 360deg); }
+}
+
+@keyframes orbit-counter {
+    to { rotate: calc(360deg - var(--a)); }
+}
+
+#header:not(.header-top) .navbar ul:hover li,
+#header:not(.header-top) .navbar ul:hover a,
+#header:not(.header-top) .navbar ul:focus-within li,
+#header:not(.header-top) .navbar ul:focus-within a {
+    animation-play-state: paused;
+}
+
+#header:not(.header-top) .navbar a::before {
+    display: none;
+}
+
+#header:not(.header-top) .navbar .planet {
+    display: block;
+    position: relative;
+    width: var(--d);
+    height: var(--d);
+    margin: calc((44px - var(--d)) / 2) 0;
+    border-radius: 50%;
+    /* night side faces away from the sun */
+    box-shadow: inset calc(var(--d) * -0.3) calc(var(--d) * -0.05) calc(var(--d) * 0.22) rgba(5, 6, 13, 0.85);
+}
+
+#header:not(.header-top) .navbar a:hover .planet,
+#header:not(.header-top) .navbar a:focus-visible .planet {
+    transform: scale(1.2);
+}
+
+#header:not(.header-top) .navbar a:active .planet {
+    transform: scale(1.05);
+}
+
+/* label sits on a dark chip so an orbit line never runs through the text */
+#header:not(.header-top) .navbar a span:last-child {
+    padding: 0 4px;
+    border-radius: 3px;
+    background: var(--dark-bg);
+}
+
+.planet-earth {
+    --d: 22px;
+    background: radial-gradient(circle at 34% 36%, #4e9a5c 0 17%, transparent 18%), radial-gradient(circle at 60% 66%, #5aa05a 0 13%, transparent 14%), radial-gradient(ellipse 30% 12% at 66% 26%, #f2f5fa 0 70%, transparent), #2f6fd1;
+}
+
+.planet-mars {
+    --d: 16px;
+    background: radial-gradient(circle at 60% 40%, #8a3a1c 0 18%, transparent 19%), radial-gradient(circle at 32% 68%, #9c4422 0 13%, transparent 14%), #c8623a;
+}
+
+.planet-jupiter {
+    --d: 40px;
+    background: radial-gradient(ellipse 18% 10% at 62% 64%, #b5563a 0 90%, transparent), linear-gradient(#e7d3b0 0 14%, #b98a5e 14% 24%, #ead9bb 24% 40%, #a8754a 40% 50%, #e3cba3 50% 66%, #c09466 66% 76%, #e9d6b6 76%);
+}
+
+.planet-saturn {
+    --d: 28px;
+    background: linear-gradient(#ecdcae 0 30%, #d4b97f 30% 42%, #efe2bb 42% 62%, #cdb075 62% 74%, #e8d7a6 74%);
+}
+
+/* the ring: full ellipse behind the planet, front half drawn again on top */
+.planet-saturn::before,
+.planet-saturn::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 200%;
+    height: 50%;
+    border: 3px solid rgba(214, 196, 150, 0.8);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-16deg);
+}
+
+.planet-saturn::before {
+    z-index: -1;
+}
+
+.planet-saturn::after {
+    clip-path: inset(50% 0 0 0);
+}
+
+.planet-neptune {
+    --d: 22px;
+    background: radial-gradient(ellipse 32% 14% at 40% 34%, #8fb0ff 0 80%, transparent), linear-gradient(#4a6ee0, #2b47b5);
+}
+
+@media (max-width: 991px) {
+    #header:not(.header-top) .navbar {
+        --u: min(1px, (100vw - 40px) / 660);
+        --s: 0.42;
+    }
+
+    #header:not(.header-top) .navbar a {
+        font-size: 13px;
+    }
+
+    #header:not(.header-top) .mobile-nav-toggle {
+        display: none;
+    }
+
+    #header {
+        padding-bottom: 0;
+    }
 }
 
 /**
@@ -1078,33 +1265,23 @@ section .container {
 }
 
 /*--------------------------------------------------------------
-# Credits
+# Credits: social links, bottom centre of the home screen only
 --------------------------------------------------------------*/
 .credits {
     position: fixed;
     right: 0;
     left: 0;
     bottom: 0;
-    padding: 15px;
-    text-align: right;
-    font-size: 13px;
-    color: var(--dark-warna-pertama);
-    z-index: 999999;
+    padding: 0 15px calc(32px + env(safe-area-inset-bottom));
+    z-index: 999;
+}
+
+#header.header-top ~ .credits {
+    display: none;
 }
 
 @media (max-width: 992px) {
     .credits {
-        text-align: center;
-        padding: 10px;
-        background: rgba(5, 6, 13, 0.85);
+        padding-bottom: calc(24px + env(safe-area-inset-bottom));
     }
-}
-
-.credits a {
-    color: var(--dark-warna-cta);
-    transition: 0.3s;
-}
-
-.credits a:hover {
-    color: var(--dark-warna-pertama);
 }
