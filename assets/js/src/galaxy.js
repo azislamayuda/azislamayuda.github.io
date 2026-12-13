@@ -7,7 +7,6 @@ import { generateGalaxy, generateStars } from './galaxy-data.mjs';
 const canvas = document.querySelector('#sky');
 const hero = document.querySelector('#header');
 const slot = document.querySelector('.hero-galaxy');
-const toggle = document.querySelector('.sky-toggle');
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const MAX_TILT = 0.35;
@@ -21,7 +20,7 @@ function hasWebGL2() {
   return !!gl;
 }
 
-if (canvas && hero && slot && toggle) {
+if (canvas && hero && slot) {
   if (hasWebGL2()) init();
   else canvas.hidden = true;
 }
@@ -172,10 +171,9 @@ function init() {
   let three = null;
   let frame = 0;
   let last = 0;
-  let paused = false;
   let heroShown = true;
 
-  const running = () => heroShown && !paused && !reduceMotion.matches && !document.hidden;
+  const running = () => heroShown && !reduceMotion.matches && !document.hidden;
 
   function tick(now) {
     const dt = Math.min((now - last) / 1000, 0.1);
@@ -190,7 +188,6 @@ function init() {
   }
 
   function update() {
-    toggle.hidden = reduceMotion.matches;
     if (document.hidden) {
       cancelAnimationFrame(frame);
       frame = 0;
@@ -222,13 +219,6 @@ function init() {
   });
   hero.addEventListener('pointerleave', () => {
     for (const key in target) target[key] = 0;
-  });
-
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
-    toggle.querySelector('use').setAttribute('href', paused ? '#play' : '#pause');
-    update();
   });
 
   new IntersectionObserver(([entry]) => {

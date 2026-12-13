@@ -152,8 +152,7 @@
    * Portfolio filter
    */
   const quotes = select('.zquotes-slider');
-  const quotesToggle = select('.zquotes-toggle');
-  if (quotes && quotesToggle) {
+  if (quotes) {
     const track = quotes.querySelector('.zquotes-track');
     for (const slide of [...track.children]) {
       const copy = slide.cloneNode(true);
@@ -161,12 +160,6 @@
       track.append(copy);
     }
     quotes.classList.add('is-marquee');
-    quotesToggle.hidden = false;
-    quotesToggle.addEventListener('click', () => {
-      const paused = quotes.classList.toggle('is-paused');
-      quotesToggle.setAttribute('aria-label', paused ? 'Play quotes' : 'Pause quotes');
-      quotesToggle.querySelector('use').setAttribute('href', paused ? '#play' : '#pause');
-    });
   }
 
   const filterButtons = select('#portfolio-flters button', true);

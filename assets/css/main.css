@@ -241,34 +241,6 @@ h6 {
     transform: translateY(-50%);
 }
 
-.sky-toggle {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid rgba(232, 236, 244, 0.45);
-    border-radius: 4px;
-    background: var(--dark-bg-panel);
-    color: var(--dark-warna-pertama);
-    cursor: pointer;
-}
-
-.sky-toggle[hidden] {
-    display: none;
-}
-
-.sky-toggle:hover {
-    border-color: var(--dark-warna-pertama);
-}
-
-.sky-toggle:active {
-    background: var(--dark-bg-aksen-hover);
-}
-
 @media (max-width: 1199px) {
     .hero-galaxy {
         width: 380px;
@@ -620,6 +592,12 @@ section .container {
 .interests .icon-box .icon {
     font-size: 32px;
     margin-right: 10px;
+    transition: color 0.3s;
+}
+
+/* each icon carries its own colour in --brand; it shows only on hover */
+.interests .icon-box:hover .icon {
+    color: var(--brand);
 }
 
 .interests .icon-box h3 {
@@ -660,8 +638,7 @@ section .container {
     animation: zquotes-marquee 60s linear infinite;
 }
 
-.zquotes .is-marquee:hover .zquotes-track,
-.zquotes .is-marquee.is-paused .zquotes-track {
+.zquotes .is-marquee:hover .zquotes-track {
     animation-play-state: paused;
 }
 
@@ -671,32 +648,6 @@ section .container {
     }
 }
 
-.zquotes-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    margin: 8px auto 0 0;
-    border: 1px solid rgba(232, 236, 244, 0.45);
-    border-radius: 4px;
-    background: var(--dark-bg-panel);
-    color: var(--dark-warna-pertama);
-    cursor: pointer;
-}
-
-.zquotes-toggle[hidden] {
-    display: none;
-}
-
-.zquotes-toggle:hover {
-    border-color: var(--dark-warna-pertama);
-}
-
-.zquotes-toggle:active {
-    background: var(--dark-bg-aksen-hover);
-}
-
 @media (prefers-reduced-motion: reduce) {
     .zquotes .is-marquee .zquotes-track {
         flex-wrap: wrap;
@@ -704,8 +655,7 @@ section .container {
         animation: none;
     }
 
-    .zquotes .zquote-slide[aria-hidden="true"],
-    .zquotes-toggle {
+    .zquotes .zquote-slide[aria-hidden="true"] {
         display: none;
     }
 }
