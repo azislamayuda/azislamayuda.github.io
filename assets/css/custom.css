@@ -2,6 +2,8 @@
 @font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/open-sans.woff2") format("woff2"); }
 @font-face { font-family: "Open Sans"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/open-sans-italic.woff2") format("woff2"); }
 @font-face { font-family: "Raleway"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/raleway.woff2") format("woff2"); }
+/* Michroma: wide, extended letters like observatory and mission signage, used only for the name */
+@font-face { font-family: "Michroma"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/michroma.woff2") format("woff2"); }
 @font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/poppins-400.woff2") format("woff2"); }
 @font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/poppins-500.woff2") format("woff2"); }
 @font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/poppins-600.woff2") format("woff2"); }
@@ -293,14 +295,18 @@ img {
 .zisToTop.show {
     visibility: visible;
     bottom: 60px;
-    opacity: 0.6;
-    color: var(--dark-bg);
-    background-color: var(--dark-warna-cta);
+    opacity: 0.7;
+    color: var(--dark-warna-pertama);
+    font-size: 32px;
 }
 
 .zisToTop.show:hover {
     opacity: 1;
-    background-color: var(--dark-warna-cta-hover);
+    color: var(--dark-warna-cta);
+}
+
+.zisToTop.show:active {
+    color: var(--dark-warna-cta-hover);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -68,12 +68,12 @@ h6 {
 }
 
 #header h1 {
-    font-size: 48px;
+    font-size: 44px;
     margin: 0;
     padding: 0;
-    line-height: 1;
-    font-weight: 700;
-    font-family: "Poppins", sans-serif;
+    line-height: 1.1;
+    font-weight: 400;
+    font-family: "Michroma", "Poppins", sans-serif;
 }
 
 #header h1 a,
@@ -126,7 +126,7 @@ h6 {
 
 @media (max-width: 992px) {
     #header h1 {
-        font-size: 36px;
+        font-size: clamp(22px, 7vw, 36px);
     }
 
     #header h2 {
@@ -163,7 +163,7 @@ h6 {
 
 #header.header-top h1 {
     margin-right: auto;
-    font-size: 36px;
+    font-size: 26px;
 }
 
 #header.header-top img {
@@ -186,7 +186,7 @@ h6 {
     }
 
     #header.header-top h1 {
-        font-size: 26px;
+        font-size: 18px;
     }
 }
 
@@ -556,14 +556,20 @@ section .container {
     padding: 10px 0;
     margin: 0;
     text-transform: uppercase;
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-weight: 600;
     font-family: "Poppins", sans-serif;
     color: var(--dark-warna-pertama);
 }
 
+.skills .progress .skill .icon {
+    font-size: 1.25em;
+}
+
 .skills .progress .skill .val {
-    float: right;
+    margin-left: auto;
     font-style: normal;
 }
 
