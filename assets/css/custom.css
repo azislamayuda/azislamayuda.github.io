@@ -1,13 +1,9 @@
-/* Latin subsets, self-hosted so the page makes no third-party requests */
-@font-face { font-family: "Open Sans"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/open-sans.woff2") format("woff2"); }
-@font-face { font-family: "Open Sans"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/open-sans-italic.woff2") format("woff2"); }
-@font-face { font-family: "Raleway"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/raleway.woff2") format("woff2"); }
-/* Michroma: wide, extended letters like observatory and mission signage, used only for the name */
+/* Latin subsets, self-hosted so the page makes no third-party requests.
+   Michroma: wide, extended letters like observatory and mission signage, for the name and page titles.
+   Exo 2: geometric with a sci-fi cut, still readable at paragraph length, for everything else. */
 @font-face { font-family: "Michroma"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/michroma.woff2") format("woff2"); }
-@font-face { font-family: "Poppins"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/poppins-400.woff2") format("woff2"); }
-@font-face { font-family: "Poppins"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/poppins-500.woff2") format("woff2"); }
-@font-face { font-family: "Poppins"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/poppins-600.woff2") format("woff2"); }
-@font-face { font-family: "Poppins"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/poppins-700.woff2") format("woff2"); }
+@font-face { font-family: "Exo 2"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/exo2.woff2") format("woff2"); }
+@font-face { font-family: "Exo 2"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/exo2-italic.woff2") format("woff2"); }
 
 :root {
     /* night sky: one blue for interaction; the warm #ffd9a8 lives only in the galaxy core */
@@ -26,10 +22,14 @@
     box-sizing: border-box;
 }
 
+button {
+    font-family: inherit;
+}
+
 body {
     margin: 0;
     padding: 0;
-    font-family: "Open Sans", sans-serif;
+    font-family: "Exo 2", sans-serif;
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
