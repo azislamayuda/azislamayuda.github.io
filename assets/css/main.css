@@ -88,18 +88,6 @@ h6 {
     display: inline-block;
 }
 
-#header h2 {
-    font-size: 24px;
-    margin-top: 20px;
-    color: rgba(255, 255, 255, 0.8);
-}
-
-#header h2 span {
-    color: var(--dark-warna-pertama);
-    border-bottom: 2px solid var(--dark-warna-cta);
-    padding-bottom: 6px;
-}
-
 #header img {
     padding: 0;
     margin: 0;
@@ -134,11 +122,6 @@ h6 {
         font-size: clamp(22px, 7vw, 36px);
     }
 
-    #header h2 {
-        font-size: 20px;
-        line-height: 30px;
-    }
-
     #header .container {
         display: flex;
         flex-direction: column;
@@ -156,8 +139,7 @@ h6 {
     background: rgba(5, 6, 13, 0.85);
 }
 
-#header.header-top .hero-galaxy,
-#header.header-top h2 {
+#header.header-top .hero-galaxy {
     display: none;
 }
 
@@ -211,26 +193,6 @@ h6 {
     position: relative;
 }
 
-/* Dims stars behind the hero text so a star under a letter cannot drop contrast below AA */
-#header .container::before {
-    content: "";
-    position: absolute;
-    inset: -90px -60px;
-    z-index: -1;
-    pointer-events: none;
-    background: radial-gradient(ellipse 42% 72% at 28% 50%, rgba(5, 6, 13, 0.85) 75%, transparent);
-}
-
-#header.header-top .container::before {
-    display: none;
-}
-
-@media (max-width: 991px) {
-    #header .container::before {
-        background: radial-gradient(closest-side, rgba(5, 6, 13, 0.85) 70%, transparent);
-    }
-}
-
 /* Marks where the WebGL galaxy is drawn: larger than the screen, core up and to the right,
    so the arms sweep behind the whole home page */
 .hero-galaxy {
@@ -246,7 +208,7 @@ h6 {
 @media (max-width: 991px) {
     .hero-galaxy {
         left: 50%;
-        top: 24%;
+        top: 19%;
         width: 170vmax;
     }
 }
@@ -354,6 +316,7 @@ h6 {
     border-radius: 50%;
     background: radial-gradient(closest-side, #fff4dc, #ffd9a8 30%, #f0a35c 44%, rgba(232, 149, 77, 0.25) 52%, rgba(232, 149, 77, 0));
     transform: scaleY(calc(1 / var(--s)));
+    z-index: -1;
 }
 
 #header:not(.header-top) .navbar li {
@@ -372,16 +335,18 @@ h6 {
 #header:not(.header-top) .navbar li:nth-child(4) { --r: 250; --a: 345deg; --t: 120s; }
 #header:not(.header-top) .navbar li:nth-child(5) { --r: 300; --a: 290deg; --t: 170s; }
 
-#header:not(.header-top) .navbar li::before {
+/* all five orbits in one layer under the planets, so no orbit line crosses a label */
+#header:not(.header-top) .navbar ul::after {
+    --ring: rgba(159, 184, 255, 0.22);
     content: "";
     position: absolute;
-    left: calc(-1 * var(--r) * var(--u));
-    top: calc(-1 * var(--r) * var(--u));
-    width: calc(2 * var(--r) * var(--u));
-    height: calc(2 * var(--r) * var(--u));
-    border: 2px solid rgba(159, 184, 255, 0.28);
-    border-radius: 50%;
+    z-index: -1;
+    left: calc(-302 * var(--u));
+    top: calc(-302 * var(--u));
+    width: calc(604 * var(--u));
+    height: calc(604 * var(--u));
     pointer-events: none;
+    background: radial-gradient(circle, transparent calc(95 * var(--u) - 3px), var(--ring) calc(95 * var(--u) - 1px) calc(95 * var(--u) + 1px), transparent calc(95 * var(--u) + 3px), transparent calc(140 * var(--u) - 3px), var(--ring) calc(140 * var(--u) - 1px) calc(140 * var(--u) + 1px), transparent calc(140 * var(--u) + 3px), transparent calc(195 * var(--u) - 3px), var(--ring) calc(195 * var(--u) - 1px) calc(195 * var(--u) + 1px), transparent calc(195 * var(--u) + 3px), transparent calc(250 * var(--u) - 3px), var(--ring) calc(250 * var(--u) - 1px) calc(250 * var(--u) + 1px), transparent calc(250 * var(--u) + 3px), transparent calc(300 * var(--u) - 3px), var(--ring) calc(300 * var(--u) - 1px) calc(300 * var(--u) + 1px), transparent calc(300 * var(--u) + 3px));
 }
 
 /* the link rides the orbit but stays upright and unsquashed */
@@ -440,11 +405,26 @@ h6 {
     transform: scale(1.05);
 }
 
-/* label sits on a dark chip so an orbit line never runs through the text */
+/* no backdrop on the home screen: a dark halo keeps the text readable over the galaxy */
+#header:not(.header-top) h1 {
+    text-shadow: 0 0 2px var(--dark-bg), 0 0 4px var(--dark-bg), 0 0 8px var(--dark-bg), 0 0 14px var(--dark-bg), 0 0 22px var(--dark-bg);
+}
+
+#header:not(.header-top) .navbar a {
+    text-shadow: 0 0 1px var(--dark-bg), 0 0 2px var(--dark-bg), 0 0 3px var(--dark-bg), 0 0 4px var(--dark-bg), 0 0 6px var(--dark-bg), 0 0 8px var(--dark-bg), 0 0 10px var(--dark-bg), 0 0 14px var(--dark-bg);
+}
+
+/* a feathered shadow, not a box: dark under the word, gone before its edge */
+#header:not(.header-top) h1 a {
+    padding: 14px 36px;
+    margin: -14px -36px;
+    background: radial-gradient(closest-side, rgba(5, 6, 13, 0.9) 65%, rgba(5, 6, 13, 0));
+}
+
 #header:not(.header-top) .navbar a span:last-child {
-    padding: 0 4px;
-    border-radius: 3px;
-    background: var(--dark-bg);
+    padding: 4px 12px;
+    margin: -4px -12px 0;
+    background: radial-gradient(closest-side, rgba(5, 6, 13, 0.95) 60%, rgba(5, 6, 13, 0));
 }
 
 .planet-earth {
